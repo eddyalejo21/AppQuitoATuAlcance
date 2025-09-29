@@ -1,0 +1,62 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/booking" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="detail-content">
+  <div class="background-blur">
+    <ion-img [src]="parrilla.imagen"></ion-img>
+    <div class="blur-overlay"></div>
+  </div>
+
+  <!-- Card inferior -->
+  <div class="detail-card">
+    <!-- Thumbnail superpuesto -->
+    <div class="thumbnail">
+      <ion-img [src]="parrilla.imagen"></ion-img>
+    </div>
+
+    <div class="parrilla-info">
+      <h1 class="parrilla-title">{{ parrilla.nombreParrilla }}</h1>
+      <p class="parrilla-capacidad"><strong> Parque {{ parrilla.parque.parNombre }}</strong></p>
+    </div>
+
+    <div class="parrilla-section">
+      <h2 class="section-title">Descripción</h2>
+      <p class="section-text">{{ parrilla.detalleParrilla }}</p>
+      <p class="parrilla-capacidad">Grupo: <strong>{{ parrilla.nombreGrupo }}</strong></p>
+      <p class="parrilla-capacidad">Capacidad máxima: <strong>{{ parrilla.capacidad }} personas</strong></p>
+    </div>
+
+    <!-- Sección de precio + botón -->
+    <div class="pago-section">
+      <div class="precio">
+        <p>Fecha de reserva: <strong> {{fechaReserva}}</strong></p>
+        <p>Total a pagar: <strong> ${{precioServicio}}</strong></p>
+      </div>
+
+      <!-- Checkbox con link a políticas -->
+      <ion-item lines="none" class="politicas-item">
+        <ion-checkbox slot="start" [(ngModel)]="aceptaPoliticas"></ion-checkbox>
+        <ion-label (click)="abrirPoliticas()" class="link-politicas" style="text-align: justify;">
+          He leído y acepto las políticas de uso y reserva, protección de datos y términos y condiciones
+        </ion-label>
+      </ion-item>
+
+      <div class="logos-pago">
+        <ion-img src="https://static.placetopay.com/placetopay-logo.svg"></ion-img>
+        <ion-img src="assets/icon/util/franquicias.png"></ion-img>
+      </div>
+    </div>
+
+    <div class="fixed-pay-button">
+      <!-- Botón pagar deshabilitado si no acepta -->
+      <ion-button expand="block" color="primary" [disabled]="!aceptaPoliticas" (click)="pagar()">
+        Pagar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

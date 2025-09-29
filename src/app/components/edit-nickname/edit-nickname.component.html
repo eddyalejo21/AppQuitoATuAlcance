@@ -1,0 +1,17 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Editar Nickname</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Nickname</ion-label>
+    <ion-input [(ngModel)]="nickname" placeholder="Ingrese nuevo nickname"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" (click)="save()">Guardar</ion-button>
+</ion-content>

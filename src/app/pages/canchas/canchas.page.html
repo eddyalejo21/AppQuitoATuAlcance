@@ -1,0 +1,50 @@
+<app-header-page></app-header-page>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div align="center" style="margin-top: 0px;">
+    <ion-img src="assets/icon/util/app_logo.svg" style="width: 40vw;"></ion-img>
+  </div>
+
+  <div class="titles-container">
+    <p class="subtitle">
+      Actualmente contamos con diferentes espacios deportivos listos para tu disfrute:
+    </p>
+  </div>
+
+  <!-- Lista de canchas -->
+  <ion-list>
+    <ion-card *ngFor="let d of deportes" class="deporte-card">
+      <ion-item lines="none">
+        <ion-icon [name]="d.icon" slot="start"></ion-icon>
+        <ion-label>
+          <h2>{{ d.nombre }}</h2>
+          <p>{{ d.cantidad }} canchas disponibles</p>
+        </ion-label>
+      </ion-item>
+    </ion-card>
+  </ion-list>
+
+  <!-- Mensaje informativo -->
+  <ion-card class="info-card">
+    <ion-card-content>
+      <p>
+        Estamos en proceso de construcción del sistema para reservar estos espacios
+        deportivos directamente desde la comodidad de tu celular.
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Swiper con fotos -->
+  <swiper-container [options]="swiperOpts" class="canchas-swiper">
+    <swiper-slide *ngFor="let s of slides">
+      <ion-card>
+        <img [src]="s.img" alt="{{ s.titulo }}">
+        <ion-card-content>
+          <p class="slide-title">{{ s.titulo }}</p>
+        </ion-card-content>
+      </ion-card>
+    </swiper-slide>
+  </swiper-container>
+
+</ion-content>

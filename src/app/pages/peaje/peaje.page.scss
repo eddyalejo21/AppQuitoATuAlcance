@@ -1,0 +1,142 @@
+.with-fixed-button {
+  --padding-bottom: 10px; // espacio libre cuando está el botón
+}
+
+ion-content {
+  --padding-bottom: 100px; // espacio suficiente para el botón fijo
+}
+
+.instruction-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ion-color-secondary);
+  margin-top: 15px; /* espacio antes del input */
+  padding: 0 0px;
+}
+
+.titles-container {
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+.uppercase-input {
+  text-transform: uppercase;
+}
+
+.title-light {
+  color: var(--ion-color-primary);
+  font-weight: lighter;
+}
+
+.title-strong {
+  color: var(--ion-color-primary);
+  font-weight: bold;
+}
+
+.content-select {
+  padding: 10px 0px;
+}
+
+.resumen-container {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f5f7fa;
+  box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.resumen-item {
+  text-align: center;
+  flex: 1;
+}
+
+.resumen-label {
+  font-size: 0.9rem;
+  color: var(--ion-color-secondary);
+  margin: 0;
+}
+
+.resumen-value {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--ion-color-primary);
+  margin: 4px 0 0 0;
+}
+
+.custom-select {
+  --background: #fff;
+  --border-radius: 12px;
+  --border-color: #ccc;
+  --border-width: 1px;
+  --border-style: solid;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  margin: 8px 0;
+}
+
+.error-text {
+  color: var(--ion-color-danger);
+  font-size: 0.9rem;
+  margin-left: 12px;
+  margin-top: 4px;
+}
+
+.resumen-card {
+  border-radius: 12px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 16px 0;
+}
+
+.titulo-disponible {
+  text-align: left;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  margin-top: 20px;
+  color: #244084;
+}
+
+.pasada-card {
+  border-radius: 12px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 15px 0;
+  padding: 10px 2px;
+
+  ion-item {
+    --padding-start: 10px;
+    --inner-padding-end: 10px;
+    --inner-border-width: 0px;
+    align-items: center;
+  }
+
+  ion-label {
+    margin-left: 8px;
+
+    .pasada-sentido {
+      font-size: 1.1rem;
+      color: var(--ion-color-primary);
+      font-weight: bold;
+    }
+
+    .pasada-info {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: var(--ion-color-secondary);
+    }
+  }
+
+  .pasada-valor {
+    font-weight: bold;
+    font-size: 1rem;
+  }
+}
+
+.btn-fixed {
+  position: fixed;
+  bottom: 20px;
+  left: 16px;
+  right: 16px;
+  z-index: 100;
+}

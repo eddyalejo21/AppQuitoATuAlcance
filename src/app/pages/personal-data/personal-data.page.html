@@ -1,0 +1,51 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/profile" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Título -->
+  <div class="titles-container">
+    <h1 class="title-strong">Datos Personales</h1>
+  </div>
+
+  <!-- Nickname editable -->
+  <ion-card class="nickname-card" (click)="openEditNickname()">
+    <ion-item lines="none" detail="true">
+      <ion-label>
+        <p class="item-label">Nickname</p>
+        <h2 class="item-value">{{ usuario?.nickname || '-' }}</h2>
+      </ion-label>
+      <ion-icon slot="end" name="chevron-forward-outline" color="medium"></ion-icon>
+    </ion-item>
+  </ion-card>
+
+  <!-- Datos de facturación -->
+  <h2 class="section-title">Datos de facturación</h2>
+  <ion-card class="data-card">
+    <ion-item lines="full" >
+      <ion-label>
+        <p class="item-label">Identificación</p>
+        <p class="item-value">{{ usuario?.identificacionPersona || '-' }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item lines="full">
+      <ion-label>
+        <p class="item-label">Nombre completo</p>
+        <p class="item-value">{{ usuario?.nombrePersona || '-' }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item lines="none">
+      <ion-label>
+        <p class="item-label">Teléfono</p>
+        <p class="item-value">{{ usuario?.telefonoPersona || '-' }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-card>
+</ion-content>

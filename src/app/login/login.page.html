@@ -1,0 +1,46 @@
+<ion-content class="login-content">
+
+  <div class="logo-container">
+    <img src="assets/icon/util/app_logo.svg" alt="Logo Quito" class="logo-img" />
+  </div>
+
+  <div class="login-container">
+
+    <div class="inputs-container">
+
+      <img src="assets/icon/util/epmmop_logo.svg" alt="EPMMOP Logo" class="institution-logo" />
+
+      <h3 class="welcome-text">Hola, Bienvenid&#64;!</h3>
+
+      <form [formGroup]="formGroup" (submit)="login()">
+        <ion-input fill="outline" shape="round" placeholder="Email" mode="md"
+          formControlName="correo" errorText="Campo requerido">
+          <ion-icon name="person-outline" slot="start" class="icon-input"></ion-icon>
+        </ion-input>
+
+        <ion-input fill="outline" shape="round" placeholder="Password" mode="md" type="password"
+          formControlName="password" errorText="Campo requerido">
+          <ion-icon name="key-outline" slot="start" class="icon-input"></ion-icon>
+        </ion-input>
+
+        <ion-button shape="round" expand="block" color="primary" type="submit" mode="ios">Iniciar Sesión</ion-button>
+      </form>
+
+      <div class="register-text">
+        ¿Aún no tienes cuenta?
+        <a (click)="goLogon()">Regístrate aquí</a>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+</ion-content>

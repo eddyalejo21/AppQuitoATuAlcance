@@ -1,0 +1,59 @@
+<app-header-page></app-header-page>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div align="center" style="margin-top: 0px;">
+    <ion-img src="assets/icon/util/app_logo.svg" style="width: 40vw;"></ion-img>
+  </div>
+
+  <div class="titles-container">
+    <ion-label>
+      <p class="title-light">Reservar</p>
+      <h1 class="title-strong">Zonas BBQ</h1>
+    </ion-label>
+  </div>
+
+  <div class="content-select">
+    <ion-list mode="ios">
+      <ion-item class="custom-select" lines="none">
+        <ion-select interface="action-sheet" placeholder="Seleccione parque" justify="space-between"
+          (ionChange)="onParkSelected($event)">
+          @for (parque of listaParques; track parque.idParque){
+          <ion-select-option value="{{parque.idParque}}">{{parque.nombreParque}}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <div class="calendar-container" *ngIf="selectedParkId">
+    <h2 class="calendar-month">{{ selectedMonth }}</h2>
+    <div class="calendar-scroll">
+      <div class="calendar-item" *ngFor="let date of weekDates" [class.selected]="date.selected"
+        (click)="selectDate(date)">
+        <div class="day">{{ date.day }}</div>
+        <div class="number">{{ date.number }}</div>
+      </div>
+    </div>
+  </div>
+
+
+  <h2 class="titulo-disponible" *ngIf="listaParrillasDisponibles && listaParrillasDisponibles.length > 0">Parrillas disponibles</h2>
+
+  <ion-card *ngFor="let parrilla of listaParrillasDisponibles" class="parrilla-card" (click)="verDetalleParrilla(parrilla)">
+    <ion-item lines="none">
+      <ion-thumbnail slot="start">
+        <img [src]="parrilla.imagen" alt="Parrilla" />
+      </ion-thumbnail>
+
+      <ion-label>
+        <h2 class="parrilla-nombre">{{ parrilla.nombreParrilla }}</h2>
+        <!-- clase en el párrafo y en el número para estilizar por separado -->
+        <p class="parrilla-capacidad">Capacidad: <strong class="capacidad-num">{{ parrilla.capacidad }}
+            personas</strong></p>
+      </ion-label>
+    </ion-item>
+  </ion-card>
+
+
+</ion-content>

@@ -1,0 +1,7 @@
+{
+  "name": "QuitoATuAlcance",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

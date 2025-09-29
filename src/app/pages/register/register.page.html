@@ -1,0 +1,56 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="login-content">
+
+  <div class="logo-container">
+    <img src="assets/icon/util/app_logo.svg" alt="Logo Quito" class="logo-img" />
+  </div>
+
+  <h1 class="ion-margin title">Registro de Usuario</h1>
+
+  <div class="inputs-container">
+    <form [formGroup]="formGroup" (submit)="nextPage()">
+      <!-- Email -->
+      <ion-input fill="outline" shape="round" placeholder="Email" mode="md" formControlName="correo"
+        [errorText]="getErrorMessage('correo')">
+        <ion-icon name="mail-open-outline" slot="start" class="icon-input"></ion-icon>
+      </ion-input>
+
+      <!-- Clave -->
+      <ion-input fill="outline" shape="round" [type]="showPassword ? 'text' : 'password'" placeholder="Contraseña"
+        mode="md" formControlName="clave" [errorText]="getErrorMessage('clave')">
+        <ion-icon name="key-outline" slot="start" class="icon-input"></ion-icon>
+        <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" slot="end" class="toggle-eye"
+          (click)="showPassword = !showPassword">
+        </ion-icon>
+      </ion-input>
+
+      <!-- Confirmar Clave -->
+      <ion-input fill="outline" shape="round" [type]="showConfirmPassword ? 'text' : 'password'"
+        placeholder="Confirmar Contraseña" mode="md" formControlName="confirmClave"
+        [errorText]="formGroup.get('confirmClave')?.touched ? getErrorMessage('confirmClave') : ''">
+        <ion-icon name="key-outline" slot="start" class="icon-input"></ion-icon>
+        <ion-icon [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'" slot="end" class="toggle-eye"
+          (click)="showConfirmPassword = !showConfirmPassword">
+        </ion-icon>
+      </ion-input>
+
+      <!-- Botón -->
+      <!-- <ion-button shape="round" expand="block" color="primary" type="submit" [disabled]="formGroup.invalid">
+        Siguiente
+        <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+      </ion-button> -->
+      <ion-button class="btn-bottom" shape="round" expand="block" color="primary" type="submit"
+        [disabled]="formGroup.invalid" (click)="nextPage()">
+        Siguiente
+        <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

@@ -1,0 +1,51 @@
+<app-header-page></app-header-page>
+
+<ion-content [fullscreen]="true">
+
+  <!-- Contenedor del mapa -->
+  <div #map class="map-container"></div>
+
+  <!-- Marker fijo al centro estilo Uber -->
+  <div class="center-marker">
+    <img src="assets/icon/util/marker.svg" alt="marker">
+  </div>
+
+  <!-- Datos de formulario -->
+  <div class="content-select ion-padding">
+    <ion-list lmode="ios">
+      <ion-item class="custom-select" lines="none">
+        <ion-select interface="action-sheet" placeholder="Seleccione Requerimiento" justify="space-between">
+          <ion-select-option *ngFor="let tipo of tipos" [value]="tipo">{{ tipo }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
+
+    <ion-item lines="none">
+      <ion-textarea placeholder="Ingrese una descripción" [(ngModel)]="descripcion"></ion-textarea>
+    </ion-item>
+
+    <!-- Sección para adjuntar archivo o foto -->
+    <div class="upload-section">
+      <ion-label class="upload-label">Adjuntar archivo o foto</ion-label>
+
+      <!-- Botón estilizado -->
+      <label class="custom-file-upload">
+        <ion-icon name="cloud-upload-outline"></ion-icon>
+        <span>Seleccionar archivo</span>
+        <input type="file" accept="image/*,.pdf,.doc,.docx" (change)="onFileSelected($event)" hidden>
+      </label>
+
+      <!-- Mostrar nombre del archivo -->
+      <div *ngIf="archivo" class="file-info">
+        <ion-icon name="document-outline"></ion-icon>
+        <span>{{ archivo.name }}</span>
+      </div>
+    </div>
+
+    <ion-button expand="block" color="primary" (click)="enviarReporte()">
+      Enviar Reporte
+    </ion-button>
+  </div>
+
+</ion-content>

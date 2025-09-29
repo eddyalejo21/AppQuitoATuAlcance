@@ -1,0 +1,73 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/pay-parking" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="ticket-container" *ngIf="ticket">
+
+    <!-- Encabezado -->
+    <div class="ticket-header">
+      <p class="ticket-number">{{ ticket.ticTicket }}</p>
+      <h1 class="estacionamiento">Estacionamiento {{ ticket.nombreEstacionamiento }}</h1>
+    </div>
+
+    <!-- Información -->
+    <div class="ticket-info">
+      <div class="info-row">
+        <span><strong>Ingreso:</strong></span>
+        <span>{{ ticket.ingreso }}</span>
+      </div>
+      <div class="info-row">
+        <span><strong>Tiempo:</strong></span>
+        <span>{{ ticket.tiempoPermanencia }}</span>
+      </div>
+      <div class="info-row">
+        <span><strong>Subtotal:</strong></span>
+        <span>{{ticket.valorSubtotal | currency }}</span>
+      </div>
+      <div class="info-row">
+        <span><strong>IVA:</strong></span>
+        <span>{{ticket.valorIva| currency}}</span>
+      </div>
+    </div>
+
+    <!-- Total -->
+    <div class="total-section">
+      <span>Total</span>
+      <span class="total-valor">{{ticket.valorTotal | currency}}</span>
+    </div>
+
+    <div class="logos-pago">
+      <ion-img src="https://static.placetopay.com/placetopay-logo.svg"></ion-img>
+      <ion-img src="assets/icon/util/franquicias.png"></ion-img>
+    </div>
+
+    <!-- Checkboxes -->
+    <div class="terminos-section">
+      <ion-item lines="none">
+        <ion-checkbox slot="start" [(ngModel)]="aceptaPoliticas"></ion-checkbox>
+        <ion-label>Si acepto las políticas de protección de datos</ion-label>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-checkbox slot="start" [(ngModel)]="aceptaTerminos"></ion-checkbox>
+        <ion-label>Si acepto los términos y condiciones</ion-label>
+      </ion-item>
+    </div>
+
+    <!-- Botón pagar -->
+    <ion-button expand="block" color="primary" [disabled]="!aceptaPoliticas || !aceptaTerminos"
+      (click)="procederPago()">
+      Proceder al pago
+    </ion-button>
+  </div>
+
+</ion-content>

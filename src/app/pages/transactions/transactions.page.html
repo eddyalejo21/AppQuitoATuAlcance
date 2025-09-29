@@ -1,0 +1,44 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/profile" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div class="titles-container">
+    <h1 class="title-strong">Transacciones</h1>
+  </div>
+
+  <!-- Lista de transacciones -->
+  <ion-list *ngIf="transactions.length > 0">
+    <ion-card *ngFor="let trx of transactions" class="trx-card">
+      <ion-item lines="none">
+        <ion-label>
+          <!-- <h2 class="trx-title">Referencia: {{ trx.referencia }}</h2> -->
+          <p class="trx-date"><strong>Fecha:</strong> {{ trx.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+        </ion-label>
+
+        <ion-badge slot="end"
+                   [color]="trx.estado === 'APPROVED' ? 'secondary' : trx.estado === 'REJECTED' ? 'danger' : 'warning'">
+          {{ trx.estado }}
+        </ion-badge>
+      </ion-item>
+
+      <ion-card-content>
+        <p class="etiqueta"><strong>Monto:</strong> ${{ trx.monto }}</p>
+        <p class="etiqueta"><strong>Detalle:</strong> {{ trx.detalle }}</p>
+        <p class="etiqueta"><strong>Referencia:</strong> {{ trx.referencia }}</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <!-- Estado vacío -->
+  <div *ngIf="transactions.length === 0" class="empty-state">
+    <ion-icon name="receipt-outline" class="empty-icon"></ion-icon>
+    <p>No tienes transacciones registradas aún.</p>
+  </div>
+
+</ion-content>

@@ -1,0 +1,164 @@
+.detail-content {
+  --background: transparent;
+  padding-bottom: 80px;
+}
+
+.background-blur {
+  position: relative;
+  height: 260px;
+  width: 100%;
+  overflow: hidden;
+
+  ion-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(0px) brightness(1);
+    transform: scale(1.1);
+  }
+}
+
+.detail-card {
+  background: #fff;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  margin-top: -20px; /* que suba sobre el blur */
+  padding: 20px;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+  min-height: calc(100% - 220px);
+  position: relative;
+}
+
+.thumbnail {
+  position: absolute;
+  top: -60px;   /* hace que se superponga al blur */
+  left: 20px;   /* alineado a la izquierda */
+  width: 120px;
+  height: 160px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
+  ion-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.parrilla-info {
+  margin-left: 150px; /* deja espacio para la miniatura */
+  margin-top: -15px;
+}
+
+.parrilla-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 0px;
+  color: #244084;
+}
+
+.parrilla-capacidad {
+  font-size: 14px;
+  color: #0073B7;
+  margin-bottom: 6px;
+}
+
+.parrilla-rating {
+  font-size: 14px;
+  color: #777;
+}
+
+.parrilla-section {
+  margin-top: 35px;
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #244084;
+  }
+
+  .section-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #244084;
+    text-align: justify;
+  }
+}
+
+.pago-section {
+  margin-top: 30px;
+
+  .precio {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #000;
+
+    strong {
+      font-weight: 600;
+      color: #244084;
+    }
+  }
+
+  .politicas-item {
+    margin-bottom: 0px;
+    text-align: justify;
+
+
+    ion-checkbox {
+      margin-right: 8px;
+    }
+
+    .link-politicas {
+      font-size: 14px;
+      color: #244084;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+
+  ion-button {
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+  }
+}
+
+.logos-pago {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 15px 0 12px 0;
+
+  ion-img {
+    height: auto;
+  }
+
+  ion-img:first-child {
+    max-width: 160px; /* Placetopay */
+    margin-bottom: 6px;
+  }
+
+  ion-img:last-child {
+    max-width: 220px; /* Franquicias */
+  }
+}
+
+.fixed-pay-button {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 16px;
+  background: #fff; /* Fondo para que no se mezcle con el contenido */
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+  z-index: 100;
+  border: none;
+}
+
+.fixed-pay-button ion-button {
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+}

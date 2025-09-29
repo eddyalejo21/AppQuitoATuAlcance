@@ -1,0 +1,68 @@
+<app-header-page></app-header-page>
+
+<ion-content [fullscreen]="true" class="ion-padding content">
+
+  <div class="titles-container">
+    <ion-label>
+      <h1 class="title-strong">Perfil</h1>
+    </ion-label>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Configuración de la Cuenta</div>
+    <ion-list class="grouped-list">
+      <ion-item button (click)="goTo('personal-data')">
+        <ion-icon slot="start" name="person-outline"></ion-icon>
+        <ion-label>Información Personal</ion-label>
+      </ion-item>
+      <ion-item button lines="none" (click)="goTo('security-settings')">
+        <ion-icon slot="start" name="settings-outline"></ion-icon>
+        <ion-label>Ajustes de Seguridad</ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Mi cuenta</div>
+    <ion-list class="grouped-list">
+      <ion-item button (click)="goTransactions()">
+        <ion-icon slot="start" name="cart-outline"></ion-icon>
+        <ion-label>Historial de Pagos</ion-label>
+      </ion-item>
+      <!-- <ion-item button lines="none">
+        <ion-icon slot="start" name="calendar-number-outline"></ion-icon>
+        <ion-label>Mis Reservas</ion-label>
+      </ion-item> -->
+    </ion-list>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Legal</div>
+    <ion-list class="grouped-list">
+      <ion-item button detail="false" lines="none" (click)="abrirTerminos()">
+        <ion-icon slot="start" name="code-working-outline"></ion-icon>
+        <ion-label>Términos y Condiciones</ion-label>
+      </ion-item>
+      <ion-item button detail="false" lines="none" (click)="abrirPoliticas()">
+        <ion-icon slot="start" name="code-working-outline"></ion-icon>
+        <ion-label>Políticas de Privacidad</ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Versión de la aplicación</div>
+    <ion-list class="grouped-list">
+      <ion-item button detail="false" lines="none">
+        <ion-icon slot="start" name="code-working-outline"></ion-icon>
+        <ion-label>Versión 3.1.0</ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <ion-button expand="block" shape="round" class="button-logout" color="danger" (click)="logout()">
+    <ion-icon slot="start" name="log-out-outline" color="light"></ion-icon>
+    Cerrar Sesión
+  </ion-button>
+
+</ion-content>

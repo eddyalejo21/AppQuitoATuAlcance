@@ -1,0 +1,56 @@
+ion-toolbar{
+  --background: #fff;
+}
+
+.loading-spinner {
+  display: block;
+  margin: 3rem auto;
+  color: var(--ion-color-primary);
+}
+
+.trx-card {
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.trx-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.trx-date {
+  font-size: 0.85rem;
+  color: var(--ion-color-secondary);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4rem;
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  color: var(--ion-color-medium);
+}
+
+.titles-container {
+  margin-top: 10px;
+  margin-bottom: 20px;
+  padding: 0 12px;
+}
+
+.title-strong {
+  color: #244084;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.etiqueta{
+    color: var(--ion-color-primary);
+}

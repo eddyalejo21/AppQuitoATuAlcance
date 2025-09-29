@@ -1,0 +1,46 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/register" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="login-content">
+
+  <div class="logo-container">
+    <img src="assets/icon/util/app_logo.svg" alt="Logo Quito" class="logo-img" />
+  </div>
+
+  <h1 class="ion-margin title">Datos de Personales</h1>
+
+  <div class="inputs-container">
+    <form [formGroup]="formGroup" (ngSubmit)="save()">
+      <ion-input fill="outline" shape="round" placeholder="Identificación" mode="md" type="tel" maxlength="10" inputmode="numeric"
+        formControlName="identificacion" [errorText]="getErrorMessage('identificacion')">
+        <ion-icon name="id-card-outline" slot="start" class="icon-input"></ion-icon>
+      </ion-input>
+
+      <ion-input fill="outline" shape="round" placeholder="Nombres" mode="md" formControlName="nombre" maxlength="30" [errorText]="getErrorMessage('nombre')">
+        <ion-icon name="person-outline" slot="start" class="icon-input"></ion-icon>
+      </ion-input>
+
+      <ion-input fill="outline" shape="round" placeholder="Apellidos" mode="md" formControlName="apellidos" maxlength="30" [errorText]="getErrorMessage('apellidos')">
+        <ion-icon name="person-outline" slot="start" class="icon-input"></ion-icon>
+      </ion-input>
+
+      <ion-input fill="outline" shape="round" placeholder="Teléfono" type="tel" mode="md" maxlength="10" inputmode="numeric"
+        formControlName="telefono" [errorText]="getErrorMessage('telefono')">
+        <ion-icon name="call-outline" slot="start" class="icon-input"></ion-icon>
+      </ion-input>
+
+      <ion-input fill="outline" shape="round" placeholder="Nickname" mode="md" formControlName="nickname" maxlength="15" [errorText]="getErrorMessage('nickname')">
+        <ion-icon name="person-add-outline" slot="start" class="icon-input"></ion-icon>
+      </ion-input>
+
+      <ion-button class="btn-bottom" shape="round" expand="block" color="primary" type="submit" [disabled]="formGroup.invalid">
+        Guardar
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

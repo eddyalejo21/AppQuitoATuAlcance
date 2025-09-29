@@ -1,0 +1,23 @@
+.title-container {
+    height: 45px;
+    margin-top: 15px;
+    
+
+    .title-wrapper {
+        margin: 20px;
+        background-color: #157ABD;
+        border-top-left-radius: 30px;
+        border-bottom-right-radius: 30px;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .title {
+        margin: 3px;
+        color: #fff;
+        font-weight: bolder;
+        font-size: 23px;
+    }
+}

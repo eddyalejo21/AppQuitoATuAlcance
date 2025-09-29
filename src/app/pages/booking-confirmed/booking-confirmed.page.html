@@ -1,0 +1,13 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Confirmación de Reserva</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>🎉 ¡Reserva Confirmada!</h2>
+  <p>Gracias <strong>{{ correo }}</strong>, tu reserva ha sido confirmada.</p>
+  <p>Zona: <strong>{{ parrilla?.nombreParrilla }}</strong></p>
+  <p>Monto pagado: <strong>{{ precio | currency:'USD' }}</strong></p>
+  <ion-button expand="full" (click)="goHome()">Volver al inicio</ion-button>
+</ion-content>

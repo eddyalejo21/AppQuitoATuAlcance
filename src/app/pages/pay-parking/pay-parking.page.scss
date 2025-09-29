@@ -1,0 +1,62 @@
+.image-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+
+  ion-img {
+    max-width: 350px;
+    height: auto;
+  }
+}
+
+.title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #244084;
+}
+
+.options-container {
+  margin-bottom: 24px;
+
+  ion-segment {
+    --background: #f1f3f6;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  ion-segment-button {
+    --background-checked: #244084;
+    --color-checked: #fff;
+    --indicator-color: transparent;
+    font-weight: 600;
+  }
+}
+
+.manual-input {
+  margin-top: 10px;
+
+  .input-box {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    padding: 0 8px;
+  }
+
+  ion-button {
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+  }
+}
+
+.qr-button {
+  margin-top: 20px;
+
+  ion-button {
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+  }
+}

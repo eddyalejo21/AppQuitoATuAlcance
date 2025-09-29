@@ -1,0 +1,30 @@
+<ion-segment class="ion-padding" mode="ios" [value]="sectorInicial">
+  <ion-segment-button *ngFor="let sector of listaGrupos" value="{{sector.nombreGrupo}}"
+    (click)="seleccionarSector(sector.idGrupo)">
+    <ion-label>{{sector.nombreGrupo}}</ion-label>
+  </ion-segment-button>
+</ion-segment>
+
+<ion-list>
+    <ion-card *ngFor="let estacionamiento of listaEstacionamientos" class="estacionamiento-card">
+      <div class="card-content">
+        <!-- Imagen a la izquierda, ocupa todo el alto -->
+        <div class="card-img">
+          <ion-img [src]="estacionamiento.imagenEstacionamiento"></ion-img>
+        </div>
+
+        <!-- Información -->
+        <div class="card-info">
+          <h2 class="nombre">{{ estacionamiento.nombreEstacionamiento }}</h2>
+          <p class="direccion">{{ estacionamiento.direccionEstacionamiento }}</p>
+          <p class="horario">Horario: {{ estacionamiento.idEstacionamiento }}</p>
+
+          <div class="disponibilidad">
+            <ion-badge class="badge-disponibilidad">
+              {{ estacionamiento.capacidadEstacionamiento }} plazas disponibles
+            </ion-badge>
+          </div>
+        </div>
+      </div>
+    </ion-card>
+  </ion-list>

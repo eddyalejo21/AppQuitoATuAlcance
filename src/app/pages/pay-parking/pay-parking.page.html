@@ -1,0 +1,45 @@
+<app-header-page></app-header-page>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Imagen ilustrativa -->
+  <div class="image-container">
+    <ion-img src="assets/icon/util/pay-parking.jpg"></ion-img>
+  </div>
+
+  <!-- Título -->
+  <h2 class="title">Seleccione una opción</h2>
+
+  <!-- Opciones de pago -->
+  <div class="options-container">
+    <ion-segment [(ngModel)]="opcionSeleccionada" mode="ios">
+      <ion-segment-button value="qr">
+        <ion-label>Scanear QR</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="manual">
+        <ion-label>Ingresar manualmente</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Input manual -->
+  <div *ngIf="opcionSeleccionada === 'manual'" class="manual-input">
+    <ion-item lines="none" class="input-box">
+      <ion-input
+        type="number"
+        placeholder="Ingrese número de ticket"
+        [(ngModel)]="numeroTicket"
+        maxlength="15"
+      ></ion-input>
+    </ion-item>
+    <ion-button expand="block" color="primary" (click)="buscarTicket()">
+      Buscar
+    </ion-button>
+  </div>
+
+  <!-- Botón abrir cámara si se selecciona QR -->
+  <div *ngIf="opcionSeleccionada === 'qr'" class="qr-button">
+    <ion-button expand="block" color="secondary" (click)="abrirCamara()">
+      Scanear Ticket
+    </ion-button>
+  </div>
+</ion-content>

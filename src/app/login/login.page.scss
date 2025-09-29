@@ -1,0 +1,79 @@
+ion-content {
+  --background: #EBEBEB;
+}
+
+.login-content {
+  padding: 0;
+  margin: 0;
+  display: block;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-container {
+  background-color: #EBEBEB;
+  width: 100%;
+  height: 20vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .logo-img {
+    height: 80px;
+  }
+}
+
+.login-container {
+  background-color: #fff;
+  width: 100%;
+  height: 80vh;
+  border-top-left-radius: 50px;
+  border-top-right-radius: 50px;
+  padding: 20px 35px;
+  text-align: center;
+}
+
+.inputs-container {
+  padding-top: 25px;
+}
+
+ion-input {
+  --background: #fff;
+  --color: #000;
+  --placeholder-color: #000;
+  --placeholder-opacity: 0.5;
+  --border-width: 2px;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.divider {
+  margin: 12px 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.register-text {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--ion-color-primary);
+
+  a {
+    color: #1e3a8a;
+    text-decoration: underline;
+    margin-left: 4px;
+  }
+}
+
+.institution-logo {
+  height: 50px;
+  margin-bottom: 20px;
+}
+
+.welcome-text {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--ion-color-primary);
+  margin-bottom: 50px;
+}

@@ -1,0 +1,108 @@
+ion-toolbar{
+  --background: #fff;
+}
+
+.ticket-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.ticket-header {
+  text-align: center;
+  margin-bottom: 24px;
+
+  .ticket-number {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 4px;
+  }
+
+  .estacionamiento {
+    font-size: 24px;
+    font-weight: 700;
+    color: #244084;
+    margin: 0;
+  }
+}
+
+.ticket-info {
+  margin-bottom: 30px;
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    font-size: 16px;
+    color: #444;
+
+    span:first-child {
+      color: #244084;
+      font-weight: 600;
+    }
+  }
+}
+
+.total-section {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 24px 0 16px 0;
+  border-top: 1px solid #ddd;
+  padding-top: 12px;
+
+  span:first-child {
+    color: #244084;
+  }
+
+  .total-valor {
+    font-size: 20px;
+    color: #244084;
+    font-weight: 700;
+  }
+}
+
+.logos-pago {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 12px 0 12px 0;
+
+  ion-img {
+    height: auto;
+  }
+
+  ion-img:first-child {
+    max-width: 160px; /* Placetopay */
+    margin-bottom: 6px;
+  }
+
+  ion-img:last-child {
+    max-width: 220px; /* Franquicias */
+  }
+}
+
+.terminos-section {
+  margin: 12px 0 20px 0;
+
+  ion-item {
+    --inner-padding-end: 0;
+    --min-height: 36px;
+    font-size: 14px;
+    color: #244084;
+
+    ion-label {
+      white-space: normal;
+      font-size: 14px;
+      color: #244084;
+    }
+  }
+}
+
+ion-button {
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+}

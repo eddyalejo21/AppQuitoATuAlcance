@@ -1,0 +1,92 @@
+<app-header></app-header>
+
+<ion-content class="ion-padding">
+
+  <div align="center" style="margin-top: 0px;">
+    <ion-img src="assets/icon/util/app_logo.svg" style="width: 40vw;"></ion-img>
+  </div>
+
+  <div class="titles-container">
+    <ion-label>
+      <p class="title-light">Información</p>
+      <h1 class="title-strong">A tu Alcance</h1>
+    </ion-label>
+  </div>
+
+  <div class="parent ion-margin" style="height: 300px;">
+    <div class="div1" (click)="goToParkings()">
+      <div class="title-card">
+        <ion-card-title>Estacionamientos</ion-card-title>
+      </div>
+    </div>
+    <div class="div2" (click)="goToReports()">
+      <div class="title-card">
+        <ion-card-title>Requerimientos Ciudadanos</ion-card-title>
+      </div>
+    </div>
+    <div class="div3" (click)="goToPeaje()">
+      <div class="title-card">
+        <ion-card-title>Peaje Guayasamin</ion-card-title>
+      </div>
+    </div>
+  </div>
+
+  <!-- <swiper-container slides-per-view="1.2" speed="500" freeMode effect="slide" [spaceBetween]="1">
+    @for (p of appServices; track p; let i = $index) {
+    <swiper-slide>
+      <ion-card class="custom-card" (click)="goTo(p.url)">
+        <ion-item lines="none" class="card-content">
+          <ion-img src="{{p.icon}}" class="card-icon"></ion-img>
+          <ion-label class="card-text">
+            <div class="card-subtitle">{{p.subtitle}}</div>
+            <div class="card-title">{{p.title}}</div>
+          </ion-label>
+        </ion-item>
+      </ion-card>
+    </swiper-slide>
+    }
+  </swiper-container> -->
+
+  <div class="titles-container">
+    <ion-label>
+      <p class="title-light">Servicios</p>
+      <h1 class="title-strong">En Línea</h1>
+    </ion-label>
+  </div>
+
+  <ion-card class="custom-card" (click)="goToBooking()">
+    <ion-item lines="none" class="card-content">
+      <ion-img src="assets/icon/icons/parrilla.svg" class="card-icon"></ion-img>
+      <ion-label class="card-text">
+        <div class="card-subtitle">Reservar</div>
+        <div class="card-title">Zonas BBQ</div>
+      </ion-label>
+    </ion-item>
+  </ion-card>
+
+  <ion-card class="custom-card" (click)="goToPayParking()">
+    <ion-item lines="none" class="card-content">
+      <ion-img src="assets/icon/icons/pago.svg" class="card-icon"></ion-img>
+      <ion-label class="card-text">
+        <div class="card-subtitle">Pago</div>
+        <div class="card-title">Estacionamientos</div>
+      </ion-label>
+    </ion-item>
+  </ion-card>
+
+  <ion-card class="custom-card" (click)="goToBookingCanchas()">
+    <ion-item lines="none" class="card-content">
+      <ion-img src="assets/icon/icons/sport.png" class="card-icon"></ion-img>
+      <ion-label class="card-text">
+        <div class="card-subtitle">Reservar</div>
+        <div class="card-title">Espacios Deportivos</div>
+      </ion-label>
+    </ion-item>
+  </ion-card>
+
+  
+
+  <capacitor-google-map id="map"></capacitor-google-map>
+
+
+</ion-content>

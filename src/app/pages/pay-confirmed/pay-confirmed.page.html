@@ -1,0 +1,30 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div class="confirm-container">
+
+    <!-- Icono grande -->
+    <ion-icon name="checkmark-circle-outline" class="success-icon"></ion-icon>
+
+    <!-- Mensaje principal -->
+    <h1 class="title">Pago exitoso</h1>
+    <p class="subtitle">
+      Su pago ha sido procesado correctamente.
+    </p>
+
+    <!-- Mensaje adicional -->
+    <ion-card class="info-card">
+      <ion-card-content>
+        <p class="info-text">
+          Recuerde que tiene <strong>15 minutos</strong> para salir del estacionamiento.
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Botón regresar -->
+    <ion-button expand="block" color="primary" (click)="goHome()">
+      Volver al inicio
+    </ion-button>
+
+  </div>
+
+</ion-content>

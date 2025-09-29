@@ -1,0 +1,84 @@
+<app-header-page></app-header-page>
+
+<ion-content [fullscreen]="true" class="ion-padding" [ngClass]="{'with-fixed-button': crossings}">
+
+  <div align="center" style="margin-top: 0px;">
+    <ion-img src="assets/icon/util/app_logo.svg" style="width: 40vw;"></ion-img>
+  </div>
+
+  <!-- Títulos -->
+  <div class="titles-container">
+    <ion-label>
+      <p class="title-light">Consulta Pasadas Postpago</p>
+      <h1 class="title-strong">Peaje Guayasamín</h1>
+    </ion-label>
+  </div>
+
+  <!-- Formulario de búsqueda -->
+  <form [formGroup]="form" *ngIf="!crossings">
+    <div class="content-select">
+      <ion-list mode="ios">
+        <ion-item class="custom-select" lines="none">
+          <ion-input formControlName="plate" placeholder="Ingrese placa (ABC1234)" maxlength="7"
+            (ionInput)="form.get('plate')?.setValue(form.get('plate')?.value?.toUpperCase(), {emitEvent:false})"
+            class="uppercase-input" (ionBlur)="form.get('plate')?.markAsTouched()">
+          </ion-input>
+        </ion-item>
+        <p *ngIf="form.get('plate')?.invalid && form.get('plate')?.touched" class="error-text">
+          La placa debe tener formato <strong>ABC1234</strong> (3 letras + 4 números).
+        </p>
+      </ion-list>
+    </div>
+
+    <!-- Botón buscar -->
+    <ion-button expand="block" (click)="searchCrossings()" [disabled]="form.invalid">
+      Buscar
+    </ion-button>
+  </form>
+
+
+
+  <!-- Resultados -->
+  <div *ngIf="crossings">
+    <!-- Resumen -->
+    <div class="resumen-container">
+      <div class="resumen-item">
+        <p class="resumen-label">Cantidad de pasadas</p>
+        <h2 class="resumen-value">{{ crossings.cantidadPasadas }}</h2>
+      </div>
+      <div class="resumen-item">
+        <p class="resumen-label">Total a pagar</p>
+        <h2 class="resumen-value">{{ crossings.totalPagar | currency}}</h2>
+      </div>
+    </div>
+
+    <!-- Lista de pasadas -->
+    <h2 class="titulo-disponible">Detalle de pasadas</h2>
+    <ion-card *ngFor="let pasada of crossings.pasadas" class="pasada-card">
+      <ion-item lines="none">
+        <ion-label>
+          <h2 class="pasada-sentido">{{ pasada.sentido }}</h2>
+          <p class="pasada-info">
+            {{ pasada.tipoRegistro }} <br />
+            {{ pasada.fechaPasada | date: 'short' }}
+          </p>
+        </ion-label>
+        <ion-note slot="end" color="secondary" class="pasada-valor">
+          {{ pasada.valorPasada | currency}}
+        </ion-note>
+      </ion-item>
+    </ion-card>
+  </div>
+
+
+</ion-content>
+
+<ion-footer>
+  <div class="fixed-pay-button" *ngIf="crossings">
+    <!-- Botón pagar deshabilitado si no acepta -->
+    <ion-button expand="block" color="primary" *ngIf="crossings" fill="outline" class="ion-padding"
+      (click)="newSearch()">
+      Nueva consulta
+    </ion-button>
+  </div>
+</ion-footer>
